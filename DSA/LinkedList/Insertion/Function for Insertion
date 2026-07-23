@@ -1,0 +1,108 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+struct node{
+    int data;
+    struct node *next;
+};
+
+void LinkedlistTraversal(struct node *temp){
+    while(temp!=NULL){
+        printf("Element: %d\n",temp->data);
+        temp=temp->next;
+    }
+}
+
+//insertion at start
+struct node *InsertAtFirst(struct node *head, int data){
+    struct node *new=malloc(sizeof(struct node));
+    new->next=head;
+    new->data=data;
+    return new;
+}
+
+//insertion at index
+struct node *InsertAtIndex(struct node *head, int data, int index){
+    struct node *new=(struct node *)malloc(sizeof(struct node));
+    struct node *p=head;
+    int i=0;
+    while(i!=index-1){
+        i++;
+        p=p->next;
+    }
+
+    new->data=data;
+    new->next=p->next;
+    p->next=new;
+
+    return head;
+}
+
+//insertion at end
+struct node *InsertAtEnd(struct node *head, int data){
+    struct node *new=(struct node *)malloc(sizeof(struct node));
+    struct node *p=head;
+
+    while(p->next!=NULL){
+        p=p->next;
+    }
+    new->data=data;
+    new->next=NULL;
+    p->next=new;
+    return head;
+}
+
+//insertion after node
+struct node *InsertAfterNode(struct node *head, struct node *prevnode, int data){
+    struct node *new=(struct node *)malloc(sizeof(struct node));
+    new->data=data;
+    new->next=prevnode->next;
+    prevnode->next=new;
+
+    return head;
+
+}
+
+
+int main()
+{
+    struct node *head=malloc(sizeof(struct node));
+    struct node *a=malloc(sizeof(struct node));
+    struct node *b=malloc(sizeof(struct node));
+    struct node *c=malloc(sizeof(struct node));
+
+    head->data=123;
+    head->next=a;
+
+    a->data=56;
+    a->next=b;
+
+    b->data=89;
+    b->next=c;
+
+    c->data=820;
+    c->next=NULL;
+
+    //FUNCTION CALLING:
+
+    //Traversal
+    LinkedlistTraversal(head);
+
+    //Insert at start
+    head=InsertAtFirst(head,56702);
+    LinkedlistTraversal(head);
+
+    //Insert At Index
+    InsertAtIndex(head,8569,2);
+    LinkedlistTraversal(head);
+
+    //Insert At End
+    InsertAtEnd(head,269852);
+    LinkedlistTraversal(head);
+    
+    //Insert After Node
+    InsertAfterNode(head,a,5690123);
+    LinkedlistTraversal(head);
+
+    return 0;
+}
