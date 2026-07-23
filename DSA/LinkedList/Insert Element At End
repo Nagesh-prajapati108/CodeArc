@@ -1,0 +1,47 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+struct node{
+    int data;
+    struct node *next;
+};
+
+int main()
+{
+    struct node *head;
+    struct node *a;
+    struct node *b;    
+
+    head=(struct node*)malloc(sizeof(struct node));
+    a=(struct node*)malloc(sizeof(struct node));
+    b=(struct node*)malloc(sizeof(struct node));
+    
+
+    head->data=56;
+    head->next=a;
+
+    a->data=6;
+    a->next=b;
+
+    b->data=98;
+    b->next=NULL;
+
+    //insertion at end
+    struct node *new=malloc(sizeof(struct node));
+    new->data=899;
+    new->next=NULL;
+
+    struct node *temp=head;
+    while(temp->next!=NULL){
+        temp=temp->next;
+    }
+    temp->next=new;
+
+    temp=head;
+    while(temp!=NULL){
+        printf("ELement: %d\n",temp->data);
+        temp=temp->next;
+    }
+
+    return 0;
+}
